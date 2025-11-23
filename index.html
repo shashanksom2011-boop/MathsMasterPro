@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MathsMasterPro — Modern Quiz</title>
+<link rel="icon" href="data:,">
+<style>
+body {
+  /* Colorful animated gradient background */
+  background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: #0b1220;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* Card style with subtle background image */
+.card {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(12px);
+  padding: 18px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  border: 1px solid rgba(12,53,108,0.06);
+  background-image: url('https://i.ibb.co/6Wv7m6y/math-bg.png'); /* sample math image */
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Class cards with images */
+.class-card {
+  background: linear-gradient(180deg, #ffffffcc, #e0f7ffcc);
+  border-image: url('https://i.ibb.co/8s9m7sN/star-border.png') 30 round; /* sample border image */
+  padding: 12px;
+}
+
+/* Add fun image in header */
+header .logo {
+  background-image: url('https://i.ibb.co/0F0V0sR/math-icon.png'); /* sample icon image */
+  background-size: cover;
+  background-position: center;
+}
+
+/* Quiz question background image */
+#quizScreen {
+  background-image: url('https://i.ibb.co/7XhXfZk/quiz-bg.png');
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+
+/* Result screen image */
+#resultScreen {
+  background-image: url('https://i.ibb.co/6RskK7f/confetti-bg.png');
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+
+:root {
+  --bg: #f0f4ff;
+  --card: rgba(255,255,255,0.85);
+  --muted: #6b7280;
+  --primary1: #5EEAD4;
+  --primary2: #60A5FA;
+  --accent: #7C3AED;
+  --hotspink: #FF4C8B;
+  --glass-shadow: 0 8px 30px rgba(0,0,0,0.05);
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,sans-serif;}
+body{background:linear-gradient(135deg,var(--bg),#e8f0ff);color:#0b1220;min-height:100vh;overflow-x:hidden;}
+.wrap{max-width:1000px;margin:20px auto;padding:18px;}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#083344;font-size:24px;}
+.logo.gradient{background:linear-gradient(135deg,var(--primary1),var(--primary2));box-shadow:0 10px 30px rgba(0,150,255,0.2);}
+header h1{font-size:22px;color:#0b2340;margin:0;}
+.subtitle{font-size:12px;color:var(--muted);}
+.card{background:var(--card);backdrop-filter:blur(8px);padding:14px;border-radius:14px;box-shadow:var(--glass-shadow);margin-top:14px;border:1px solid rgba(12,53,108,0.06);}
+button{cursor:pointer;border:0;padding:10px 14px;border-radius:10px;font-weight:700;transition:all .2s;}
+.btn-primary{background:linear-gradient(90deg,var(--primary2),var(--accent));color:white;box-shadow:0 8px 24px rgba(124,58,237,0.12);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(124,58,237,0.2);}
+.btn-ghost{background:transparent;border:1px solid rgba(12,53,108,0.06);color:#071428;}
+.small{font-size:13px;color:var(--muted);}
+.screen{display:none;animation:fadeIn 0.4s ease both;}
+.active{display:block;}
+.classes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px;}
+.class-card{padding:12px;border-radius:14px;background:linear-gradient(180deg,#fff,#f4fbff);border:1px solid rgba(12,53,108,0.04);display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform .2s,box-shadow .2s;}
+.class-card:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(9,30,66,0.1);}
+.class-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;background:linear-gradient(135deg,var(--primary1),var(--primary2));color:white;}
+.choices{display:flex;flex-direction:column;gap:12px;margin-top:12px;}
+.choice{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,0.6);border:1px solid rgba(12,53,108,0.06);transition:all .2s;}
+.choice:hover{transform:scale(1.03);box-shadow:0 6px 20px rgba(0,0,0,0.08);}
+.choice input{width:18px;height:18px;}
+.progress-bar{height:10px;background:#e8f3ff;border-radius:10px;overflow:hidden;margin-top:10px;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--primary2),var(--accent));width:0%;transition:width .4s ease;}
+.timer{font-weight:800;color:#ef4444;}
+.stars{display:flex;gap:8px;justify-content:center;margin-top:6px;}
+.star{font-size:26px;opacity:0.15;transform:scale(0.9);transition:all .4s;}
+.star.on{opacity:1;color:#ffd54f;transform:scale(1.1);}
+.fade{animation:fadeIn .35s ease both;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:780px){.classes-grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+<div class="wrap">
+<header>
+<div class="brand">
+  <div class="logo gradient" id="logoBox">M</div>
+  <div>
+    <h1>MathsMasterPro</h1>
+    <div class="subtitle">Modern Quiz — Class 1–12</div>
+  </div>
+</div>
+<div>
+  <div class="small">User:</div>
+  <div id="userLabel"><strong>Guest</strong></div>
+</div>
+</header>
+
+<!-- LOGIN -->
+<div id="loginScreen" class="card screen active fade">
+<h3>Welcome! Enter a username</h3>
+<div class="small">Username saves locally. Use it to track scores.</div>
+<div style="display:flex;gap:8px;margin-top:12px">
+<input id="usernameInput" placeholder="eg. Shashank123" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(12,53,108,0.06)">
+<button class="btn-primary" onclick="login()">Start</button>
+</div>
+</div>
+
+<!-- CLASS SELECT -->
+<div id="classScreen" class="card screen fade">
+<h3>Select Class</h3>
+<div class="classes-grid" id="classGrid"></div>
+</div>
+
+<!-- DIFFICULTY -->
+<div id="diffScreen" class="card screen fade">
+<h3 id="classTitle">Class X</h3>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn-ghost" onclick="startQuizMode('easy')">Easy</button>
+<button class="btn-ghost" onclick="startQuizMode('medium')">Medium</button>
+<button class="btn-ghost" onclick="startQuizMode('hard')">Hard</button>
+<button class="btn-primary" onclick="startQuizMode('mixed')">Mixed (70% HOTS)</button>
+</div>
+<div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+<div class="small">Questions:</div>
+<select id="numQ"><option>5</option><option selected>10</option><option>20</option></select>
+<div style="margin-left:auto" class="small">Time/Q:
+<select id="timePerQ"><option>20</option><option selected>30</option><option>45</option></select>s</div>
+</div>
+</div>
+
+<!-- QUIZ -->
+<div id="quizScreen" class="card screen fade">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div>
+<div class="small">Player: <span id="playerName"></span></div>
+<div id="quizTitle" style="font-weight:800"></div>
+</div>
+<div style="text-align:right">
+<div class="small">Time left</div>
+<div class="timer" id="timer">--s</div>
+<div class="small" id="qProgress">Q 0 / 0</div>
+</div>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<div style="margin-top:12px">
+<div id="questionText" style="font-size:20px;font-weight:800"></div>
+<div class="choices" id="choices"></div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+<button class="btn-ghost" onclick="skipQ()">Skip</button>
+<button class="btn-primary" onclick="submitA()">Submit</button>
+</div>
+<div id="feedback" class="small" style="margin-top:10px"></div>
+</div>
+
+<!-- RESULT -->
+<div id="resultScreen" class="card screen fade">
+<h2>Great job, <span id="resName"></span>!</h2>
+<div id="scoreText" style="font-size:18px;font-weight:800"></div>
+<div class="stars" id="stars"></div>
+<div id="badge" class="small" style="margin-top:8px"></div>
+<div style="display:flex;gap:8px;margin-top:12px">
+<button class="btn-primary" onclick="saveAndHome()">Save Score</button>
+<button class="btn-ghost" onclick="goClass()">Play Different</button>
+</div>
+</div>
+
+<footer class="small" style="margin-top:12px">MathsMasterPro — Modern Quiz Demo</footer>
+</div>
+
+<script>
+(() => {
+let user = null, currentClass = 9, mode='easy', pool=[], quiz=[], qIndex=0, qTotal=10, score=0, timerInt=null, timeLeft=30;
+const HOTS_RATIO=0.7;
+const el=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));el(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function init(){
+el('playerName').innerText='Guest';
+const grid=el('classGrid');
+for(let i=1;i<=12;i++){
+const c=document.createElement('div');c.className='class-card fade';
+const icon=document.createElement('div');icon.className='class-icon';icon.innerText=i;
+const title=document.createElement('div');title.innerText='Class '+i;title.style.fontWeight=800;
+c.appendChild(icon);c.appendChild(title);
+c.onclick=()=>{currentClass=i;el('classTitle').innerText='Class '+i;show('diffScreen');};
+grid.appendChild(c);}
+const s=JSON.parse(localStorage.getItem('mm_state')||'{}');if(s.user){user=s.user;el('userLabel').innerText=user;el('playerName').innerText=user;}
+}
+window.login=function(){const v=el('usernameInput').value.trim();user=v.length?v:'Guest';el('userLabel').innerText=user;el('playerName').innerText=user;localStorage.setItem('mm_state',JSON.stringify({user}));show('classScreen');}
+window.startQuizMode=function(m){mode=m;qTotal=parseInt(el('numQ').value,10);timeLeft=parseInt(el('timePerQ').value,10);pool=buildPool(currentClass,Math.max(qTotal*6,60));quiz=pickFromPool(pool,qTotal,mode);qIndex=0;score=0;el('quizTitle').innerText=`Class ${currentClass} • ${mode.toUpperCase()}`;el('resName').innerText=user||'Guest';show('quizScreen');loadQ();}
+function buildPool(cls,poolSize){const arr=[];for(let i=0;i<poolSize;i++){const seed=cls*1000+i*31+Math.floor(Math.random()*100);arr.push(generateQ(cls,seed));}return arr;}
+function pickFromPool(poolArr,n,mode){if(mode!=='mixed'){const same=poolArr.filter(p=>p.estimated===mode);const chosen=same.slice(0,n);if(chosen.length<n)chosen.push(...poolArr.filter(p=>!chosen.includes(p)).slice(0,n-chosen.length));return chosen;}const h=poolArr.filter(p=>p.hots);const non=poolArr.filter(p=>!p.hots);const want=Math.min(Math.round(n*HOTS_RATIO),h.length);const sel=h.slice(0,want).concat(non.slice(0,n-want));shuffle(sel);return sel.slice(0,n);}
+function generateQ(cls,seed){function rnd(x){return Math.abs(Math.sin(seed+x)*10000)%1;}function intRange(min,max){return min+Math.floor(rnd(min+max)*(max-min+1));}if(cls<=3){const a=intRange(1,9),b=intRange(1,9);return mkQ(`If Rahul has ${a} pencils and buys ${b} more, how many pencils does he have?`,[a+b,a+b+1,a+b-1,a+b+2],String(a+b));}if(cls<=6){const a=intRange(2,9),b=intRange(2,9);return mkQ(`${a} × ${b} = ?`,[String(a*b),String(a*b+intRange(1,5)),String(a*b-intRange(1,3)),String(a*b+intRange(5,7))],String(a*b));}if(cls<=8){const a=intRange(2,12),b=intRange(2,12);return mkQ(`Solve: x + ${a} = ${b}. Find x.`,[String(b-a),String(b-a+1),String(b-a-1),String(b-a+2)],String(b-a));}const choice=Math.random();if(choice<0.33){const r1=intRange(1,9),r2=intRange(1,9),a=1,b=-(r1+r2),c=r1*r2;return mkQ(`x² ${b<0?'+':''}${b}x + ${c} = 0. One root?`,[String(r1),String(r2+1),String(r1+1),String(r2-1)],String(r1));}if(choice<0.66){const xval=intRange(2,12),k=intRange(2,6),lhs=k*xval+intRange(1,6),offset=lhs-k*xval;return mkQ(`If ${k}x + ${offset} = ${lhs}, find x.`,[String(xval),String(xval+1),String(xval-1),String(xval+2)],String(xval));}const oldp=intRange(50,400),change=intRange(10,80),decrease=Math.random()<0.5,newp=decrease?Math.round(oldp*(1-change/100)):Math.round(oldp*(1+change/100));return mkQ(`An article costs ₹${oldp}. After ${change}% ${decrease?'decrease':'increase'}, price becomes ₹${newp}. Percentage change?`,[String(change),String(change+2),String(change-2),String(change+5)],String(change));}
+function mkQ(qtxt,opts,correct){const o=Array.from(new Set(opts.map(String))).slice(0,4);while(o.length<4){const last=Number(o[o.length-1]||'1');o.push(String(last+1));}shuffle(o);return{q:qtxt,options:o,correct:String(correct),hots:Math.random()<0.5,estimated:'medium'};}
+function loadQ(){const item=quiz[qIndex];el('questionText').innerText=`${qIndex+1}. ${item.q}`;el('choices').innerHTML='';item.options.forEach(opt=>{const lab=document.createElement('label');lab.className='choice';lab.innerHTML=`<input type="radio" name="opt" value="${opt}"><div>${opt}</div>`;lab.onclick=()=>lab.querySelector('input').checked=true;el('choices').appendChild(lab);});el('qProgress').innerText=`Q ${qIndex+1} / ${qTotal}`;el('progressFill').style.width=`${Math.round((qIndex/qTotal)*100)}%`;startTimer(timeLeft);}
+function startTimer(sec){clearInterval(timerInt);let t=sec;el('timer').innerText=`${t}s`;timerInt=setInterval(()=>{t--;el('timer').innerText=`${t}s`;if(t<=0){clearInterval(timerInt);timeUp();}},1000);}
+function stopTimer(){clearInterval(timerInt);}
+window.submitA=function(){const sel=document.querySelector('input[name="opt"]:checked');if(!sel){el('feedback').innerText='Select an option or Skip';return;}stopTimer();const val=sel.value;const correct=quiz[qIndex].correct;if(val===correct){score++;el('feedback').innerText='Correct ✓';}else{el('feedback').innerText=`Wrong ✗ • Correct: ${correct}`;}qIndex++;setTimeout(()=>{if(qIndex<quiz.length)loadQ();else finish();},700);}
+window.skipQ=function(){stopTimer();qIndex++;if(qIndex<quiz.length)loadQ();else finish();}
+function timeUp(){el('feedback').innerText='Time up!';qIndex++;setTimeout(()=>{if(qIndex<quiz.length)loadQ();else finish();},700);}
+function finish(){stopTimer();el('scoreText').innerText=`${score} / ${qTotal} (${Math.round(score/qTotal*100)}%)`;let percent=(score/qTotal)*100;let stars=0;if(percent>=80)stars=3;else if(percent>=60)stars=2;else if(percent>=40)stars=1;el('stars').innerHTML='';for(let i=0;i<3;i++){const d=document.createElement('div');d.className='star'+(i<stars?' on':'');d.innerText='★';el('stars').appendChild(d);}let btxt='Keep Practicing';if(percent>=80)btxt='Gold — Maths Master';else if(percent>=60)btxt='Silver — Maths Pro';else if(percent>=60)btxt='Silver — Maths Pro'; 
+else if(percent>=40)btxt='Bronze — Maths Learner';
+el('badge').innerText = btxt;
+show('resultScreen');
+if(percent>=80)launchConfetti();
+}
+
+window.saveAndHome=function(){
+  if(user!=='Guest'){
+    const prev = JSON.parse(localStorage.getItem('mm_scores')||'{}');
+    if(!prev[user]) prev[user]={};
+    prev[user][`Class${currentClass}_${mode}`]=score;
+    localStorage.setItem('mm_scores',JSON.stringify(prev));
+  }
+  goClass();
+}
+
+window.goClass=function(){show('classScreen');}
+
+// --- Confetti ---
+const confettiCanvas=document.getElementById('confettiCanvas');
+confettiCanvas.width=window.innerWidth;
+confettiCanvas.height=window.innerHeight;
+const confettiCtx=confettiCanvas.getContext('2d');
+let confettis=[];
+function launchConfetti(){
+  confettis=[];
+  for(let i=0;i<150;i++){
+    confettis.push({
+      x:Math.random()*confettiCanvas.width,
+      y:Math.random()*confettiCanvas.height- confettiCanvas.height,
+      r:Math.random()*6+4,
+      d:Math.random()*20+10,
+      color:`hsl(${Math.random()*360},100%,50%)`,
+      tilt:Math.floor(Math.random()*10)-10,
+      tiltAngleIncremental: Math.random()*0.07+0.05,
+      tiltAngle:0
+    });
+  }
+  (function animConfetti(){
+    confettiCtx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);
+    confettis.forEach((c,i)=>{
+      c.tiltAngle += c.tiltAngleIncremental;
+      c.y += (Math.cos(c.d)+1 + c.r/2)/2;
+      c.x += Math.sin(c.d);
+      c.tilt = Math.sin(c.tiltAngle) * 15;
+      confettiCtx.beginPath();
+      confettiCtx.lineWidth = c.r/2;
+      confettiCtx.strokeStyle = c.color;
+      confettiCtx.moveTo(c.x + c.tilt + c.r/4, c.y);
+      confettiCtx.lineTo(c.x + c.tilt, c.y + c.tilt + c.r/4);
+      confettiCtx.stroke();
+    });
+    confettis = confettis.filter(c=>c.y < confettiCanvas.height + 20);
+    if(confettis.length>0) requestAnimationFrame(animConfetti);
+  })();
+}
+
+window.addEventListener('resize',()=>{confettiCanvas.width=window.innerWidth; confettiCanvas.height=window.innerHeight;});
+
+// --- Utility ---
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}}
+init();
+})();
+</script>
+</body>
+</html>
+
